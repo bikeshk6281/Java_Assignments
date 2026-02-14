@@ -1,2 +1,289 @@
+//Assignment 4
+package assignment4_shapes;
+
+public class Main {
+    public static void main(String[] args) {
+
+        Shape c = new Circle(5);
+        Shape r = new Rectangle(4, 6);
+        Shape t = new Triangle(3, 4, 5);
+
+        System.out.println("Circle Area: " + c.area());
+        System.out.println("Circle Perimeter: " + c.perimeter());
+
+        System.out.println("\nRectangle Area: " + r.area());
+        System.out.println("Rectangle Perimeter: " + r.perimeter());
+
+        System.out.println("\nTriangle Area: " + t.area());
+        System.out.println("Triangle Perimeter: " + t.perimeter());
+    }
+}
+
+package assignment4_shapes;
+
+public abstract class Shape {
+
+    // Abstract methods (no body)
+    public abstract double area();
+
+    public abstract double perimeter();
+}
+
+package assignment4_shapes;
+
+public class Circle extends Shape {
+
+    private double radius;
+
+    // Constructor
+    public Circle(double radius) {
+        this.radius = radius;
+    }
+
+    // Getter
+    public double getRadius() {
+        return radius;
+    }
+
+    // Implement area()
+    @Override
+    public double area() {
+        return Math.PI * radius * radius;
+    }
+
+    // Implement perimeter()
+    @Override
+    public double perimeter() {
+        return 2 * Math.PI * radius;
+    }
+}
+
+package assignment4_shapes;
+
+public class Rectangle extends Shape {
+
+    private double length;
+    private double width;
+
+    // Constructor
+    public Rectangle(double length, double width) {
+        this.length = length;
+        this.width = width;
+    }
+
+    // Getters
+    public double getLength() {
+        return length;
+    }
+
+    public double getWidth() {
+        return width;
+    }
+
+    // Implement area()
+    @Override
+    public double area() {
+        return length * width;
+    }
+
+    // Implement perimeter()
+    @Override
+    public double perimeter() {
+        return 2 * (length + width);
+    }
+}
+
+package assignment4_shapes;
+
+public class Triangle extends Shape {
+
+    private double side1;
+    private double side2;
+    private double side3;
+
+    // Constructor
+    public Triangle(double side1, double side2, double side3) {
+        this.side1 = side1;
+        this.side2 = side2;
+        this.side3 = side3;
+    }
+
+    // Getters
+    public double getSide1() {
+        return side1;
+    }
+
+    public double getSide2() {
+        return side2;
+    }
+
+    public double getSide3() {
+        return side3;
+    }
+
+    // Implement area() using Heron's Formula
+    @Override
+    public double area() {
+        double s = perimeter() / 2; // semi-perimeter
+        return Math.sqrt(s * (s - side1) * (s - side2) * (s - side3));
+    }
+
+    // Implement perimeter()
+    @Override
+    public double perimeter() {
+        return side1 + side2 + side3;
+    }
+}
+
+//Assignment 5
+
+package assignment5_vechile;
+
+public class Bike extends Vehicle {
+    @Override
+    public void start() {
+        System.out.println("Bike engine starts with a kick or button.");
+    }
+}
+
+package assignment5_vechile;
+
+public class Vehicle {
+    public void start() {
+        System.out.println("Vehicle is starting.");
+    }
+}
+
+
+package assignment5_vechile;
+
+public class Car extends Vehicle {
+    @Override
+    public void start() {
+        System.out.println("Car engine starts with a key.");
+    }
+}
+
+package assignment5_vechile;
+
+public class Main {
+    public static void main(String[] args) {
+        Vehicle v = new Vehicle();
+        Vehicle c = new Car();
+        Vehicle b = new Bike();
+
+        v.start();
+        c.start();
+        b.start();
+    }
+}
+
+Assignment 6
+package assignment6_employees;
+
+public interface Payable {
+    double calculatePay();
+}
+
+package assignment6_employees;
+
+public class SalariedEmployee implements Payable {
+
+    private double annualSalary;
+
+    public SalariedEmployee(double annualSalary) {
+        this.annualSalary = annualSalary;
+    }
+
+    @Override
+    public double calculatePay() {
+        return annualSalary / 12;
+    }
+}
+
+package assignment6_employees;
+
+public class ContractEmployee implements Payable {
+
+    private double hourlyRate;
+    private double hoursWorked;
+
+    public ContractEmployee(double hourlyRate, double hoursWorked) {
+        this.hourlyRate = hourlyRate;
+        this.hoursWorked = hoursWorked;
+    }
+
+    @Override
+    public double calculatePay() {
+        return hourlyRate * hoursWorked;
+    }
+}
+
+package assignment6_employees;
+
+public class Main {
+    public static void main(String[] args) {
+
+        Payable s = new SalariedEmployee(600000);
+        Payable c = new ContractEmployee(500, 40);
+
+        System.out.println("Salaried Employee Monthly Pay: " + s.calculatePay());
+        System.out.println("Contract Employee Pay: " + c.calculatePay());
+    }
+}
+
+//Method Overloading
+
+public class AssignmentSolution {
+
+    public static void main(String[] args) {
+
+        System.out.println("---- METHOD OVERLOADING DEMO ----");
+
+        DataProcessor processor = new DataProcessor();
+        processor.processData(10);
+        processor.processData("HelloWorld");
+
+        System.out.println("\n---- METHOD OVERRIDING DEMO ----");
+
+        Animal a = new Animal();
+        a.makeSound();
+
+        Animal d = new Dog();
+        d.makeSound();
+    }
+}
+
+class DataProcessor {
+
+    // Overloaded method for integer processing
+    public void processData(int number) {
+        System.out.println("Processing integer value: " + number);
+    }
+
+    // Overloaded method for String processing (chained call)
+    public void processData(String text) {
+        System.out.println("Processing string value: \"" + text + "\"");
+        int length = text.length();
+        System.out.println("Converting string length to integer and chaining...");
+        processData(length);
+    }
+}
+
+class Animal {
+
+    public void makeSound() {
+        System.out.println("Animal makes a generic sound.");
+    }
+}
+
+class Dog extends Animal {
+
+    @Override
+    public void makeSound() {
+        System.out.println("Dog barks.");
+    }
+}
+
 
 
